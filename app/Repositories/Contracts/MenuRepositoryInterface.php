@@ -28,8 +28,6 @@ interface MenuRepositoryInterface
 
     public function restore(int $id): bool;
 
-    public function isReferenced(int $id): bool;
-
     public function incrementStok(int $id, int $qty): void;
 
     public function decrementStok(int $id, int $qty): void;

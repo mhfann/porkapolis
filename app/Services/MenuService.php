@@ -45,10 +45,6 @@ class MenuService
 
     public function delete(int $id): void
     {
-        if ($this->menus->isReferenced($id)) {
-            throw new \RuntimeException('Menu tidak bisa dihapus karena masih memiliki riwayat transaksi pemasukan.');
-        }
-
         $this->menus->delete($id);
     }
 

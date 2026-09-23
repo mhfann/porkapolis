@@ -3,7 +3,6 @@
 namespace App\Repositories\Eloquent;
 
 use App\Models\Menu;
-use App\Models\PemasukanDetail;
 use App\Repositories\Contracts\MenuRepositoryInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -67,11 +66,6 @@ class MenuRepository implements MenuRepositoryInterface
     public function restore(int $id): bool
     {
         return $this->findTrashed($id)->restore();
-    }
-
-    public function isReferenced(int $id): bool
-    {
-        return PemasukanDetail::where('menu_id', $id)->exists();
     }
 
     public function incrementStok(int $id, int $qty): void
