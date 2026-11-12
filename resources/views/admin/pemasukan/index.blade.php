@@ -134,7 +134,7 @@
                                 <th>Tanggal</th>
                                 <th>Rincian Menu</th>
                                 <th>Total</th>
-                                <th>Keterangan</th>
+                                <!-- <th>Keterangan</th> -->
                                 @canany(['pemasukan.update', 'pemasukan.delete'])
                                     <th>Aksi</th>
                                 @endcanany
@@ -165,7 +165,7 @@
                                     </button>
                                 </td>
                                 <td class="fw-bold">Rp{{ number_format($masukan->total, 0, ',', '.') }}</td>
-                                <td>{{ $masukan->keterangan ?? '-' }}</td>
+                                <!-- <td>{{ $masukan->keterangan ?? '-' }}</td> -->
                                 @canany(['pemasukan.update', 'pemasukan.delete'])
                                 <td>
                                     <div class="d-flex justify-content-center align-items-center">

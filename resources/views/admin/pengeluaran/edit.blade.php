@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
-            <form id="editForm" action="" method="POST">
+            <form id="editForm" action="" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 <div class="modal-header">
@@ -27,7 +27,15 @@
                         <label for="keterangan">Keterangan</label>
                         <textarea id="edit_keterangan" name="keterangan" class="form-control" rows="3" placeholder="Masukkan keterangan..." required></textarea>
                     </div>
-                    
+
+                    <div class="form-group mb-3">
+                        <label for="edit_bukti">Bukti <small class="text-muted">(kosongkan jika tidak diganti)</small></label>
+                        <input type="file" id="edit_bukti" name="bukti" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
+                        <small id="edit_bukti_lama" class="d-none">
+                            Bukti saat ini: <a href="#" target="_blank" rel="noopener">Lihat</a>
+                        </small>
+                    </div>
+
                 </div>
 
                 <div class="modal-footer">
@@ -41,4 +49,3 @@
     </div>
 </div>
 <!-- End Modal Edit Pemasukan -->
-

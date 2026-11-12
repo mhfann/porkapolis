@@ -8,6 +8,8 @@ use App\Repositories\Contracts\SettingRepositoryInterface;
 use Illuminate\Http\Response;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class PengeluaranService
 {
@@ -15,8 +17,7 @@ class PengeluaranService
         private PengeluaranRepositoryInterface $pengeluaran,
         private SettingRepositoryInterface $settings,
         private PdfService $pdf,
-    ) {
-    }
+    ) {}
 
     public function all(): Collection
     {
@@ -35,12 +36,33 @@ class PengeluaranService
 
     public function create(array $data): Pengeluaran
     {
-        return $this->pengeluaran->create($data);
+        return $this->pengeluaran->create($this->simpanBukti($data));
     }
 
     public function update(int $id, array $data): Pengeluaran
     {
-        return $this->pengeluaran->update($id, $data);
+        $buktiLama = Pengeluaran::whereKey($id)->value('bukti');
+        $data      = $this->simpanBukti($data);
+
+        $pengeluaran = $this->pengeluaran->update($id, $data);
+
+        // Hapus file lama hanya kalau ada file baru yang menggantikan
+        if (isset($data['bukti']) && $buktiLama) {
+            Storage::disk('public')->delete($buktiLama);
+        }
+
+        return $pengeluaran;
+    }
+
+    private function simpanBukti(array $data): array
+    {
+        if (($data['bukti'] ?? null) instanceof UploadedFile) {
+            $data['bukti'] = $data['bukti']->store('bukti-pengeluaran', 'public');
+        } else {
+            unset($data['bukti']); // tidak upload = bukti lama tetap dipakai
+        }
+
+        return $data;
     }
 
     public function delete(int $id): void

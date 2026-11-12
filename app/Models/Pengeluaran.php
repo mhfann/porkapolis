@@ -17,6 +17,7 @@ class Pengeluaran extends Model
     protected $fillable = [
         'tanggal', 
         'keterangan', 
-        'jumlah'
+        'jumlah',
+        'bukti'
     ];
 }

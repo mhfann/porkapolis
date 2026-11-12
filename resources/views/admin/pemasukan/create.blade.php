@@ -50,10 +50,10 @@
                         Total: Rp<span id="grandTotal">0</span>
                     </div>
 
-                    <div class="form-group mb-3 mt-3">
+                    <!-- <div class="form-group mb-3 mt-3">
                         <label for="keterangan">Keterangan</label>
                         <textarea name="keterangan" class="form-control" rows="2" placeholder="Masukkan keterangan..."></textarea>
-                    </div>
+                    </div> -->
 
                 </div>
 
