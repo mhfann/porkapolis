@@ -49,7 +49,7 @@ class MenuController extends Controller
 
         return redirect()
             ->back()
-            ->with('success', 'Data menu berhasil dihapus. Masih bisa dipulihkan dari Data Terhapus.');
+            ->with('success', 'Data menu berhasil dihapus.');
     }
 
     public function restore($id)

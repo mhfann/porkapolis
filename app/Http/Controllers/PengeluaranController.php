@@ -45,7 +45,7 @@ class PengeluaranController extends Controller
 
         return redirect()
             ->back()
-            ->with('success', 'Data pengeluaran berhasil dihapus. Masih bisa dipulihkan dari Data Terhapus.');
+            ->with('success', 'Data pengeluaran berhasil dihapus.');
     }
 
     public function restore($id)

@@ -52,7 +52,7 @@ class PemasukanController extends Controller
     {
         $this->pemasukanService->delete((int) $id);
 
-        return redirect()->back()->with('success', 'Data pemasukan berhasil dihapus. Masih bisa dipulihkan dari Data Terhapus.');
+        return redirect()->back()->with('success', 'Data pemasukan berhasil dihapus.');
     }
 
     public function restore($id)
