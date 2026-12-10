@@ -29,8 +29,8 @@
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="bukti">Bukti <small class="text-muted">(opsional, JPG/PNG/PDF, maks 2 MB)</small></label>
-                        <input type="file" name="bukti" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
+                        <label for="bukti">Bukti <small class="text-muted">(wajib, JPG/PNG/PDF, maks 2 MB)</small></label>
+                        <input type="file" name="bukti" id="bukti" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
                     </div>
 
                 </div>

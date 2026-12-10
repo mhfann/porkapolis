@@ -422,7 +422,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             document.getElementById('editForm').action = btn.dataset.url;
             document.getElementById('edit_tanggal').value = btn.dataset.tanggal;
-            document.getElementById('edit_keterangan').value = btn.dataset.keterangan;
 
             const wrapper = document.getElementById('editItemsWrapper');
             wrapper.innerHTML = '';

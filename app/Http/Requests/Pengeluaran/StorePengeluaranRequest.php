@@ -12,7 +12,7 @@ class StorePengeluaranRequest extends BaseRequest
             'tanggal'    => 'required|date',
             'keterangan' => 'required|string',
             'jumlah'     => 'required|string|max:255|regex:/^[0-9]+$/',
-            'bukti'      => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'bukti'      => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
         ];
     }
 

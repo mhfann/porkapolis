@@ -31,11 +31,6 @@
                         Total: Rp<span id="editGrandTotal">0</span>
                     </div>
 
-                    <!-- <div class="form-group mb-3 mt-3">
-                        <label for="edit_keterangan">Keterangan</label>
-                        <textarea name="keterangan" id="edit_keterangan" class="form-control" rows="2" placeholder="Masukkan keterangan..."></textarea>
-                    </div> -->
-
                 </div>
 
                 <div class="modal-footer">
