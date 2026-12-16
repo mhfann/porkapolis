@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Pemasukan\StorePemasukanRequest;
 use App\Http\Requests\Pemasukan\UpdatePemasukanRequest;
+use App\Models\Menu;
+use App\Models\Pemasukan;
+use App\Models\Setting;
 use App\Services\PemasukanService;
 use App\Services\SettingService;
 use Illuminate\Http\Request;
@@ -13,8 +16,7 @@ class PemasukanController extends Controller
     public function __construct(
         private PemasukanService $pemasukanService,
         private SettingService $settingService,
-    ) {
-    }
+    ) {}
 
     public function index()
     {
@@ -26,6 +28,14 @@ class PemasukanController extends Controller
         ]);
     }
 
+    public function create()
+    {
+        return view('admin.pemasukan.create', [
+            'menu'       => Menu::orderBy('nama_menu')->get(),
+            'pengaturan' => Setting::first(),
+        ]);
+    }
+
     public function store(StorePemasukanRequest $request)
     {
         try {
@@ -34,7 +44,16 @@ class PemasukanController extends Controller
             return redirect()->back()->withInput()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('admin.pemasukan.index')->with('success', 'Pemasukan berhasil ditambahkan');
+        return redirect()->route('admin.pemasukan.index')->with('success', 'Data berhasil disimpan.');
+    }
+
+    public function edit($id)
+    {
+        return view('admin.pemasukan.edit', [
+            'pemasukan'  => Pemasukan::with('details')->findOrFail($id),
+            'menu'       => Menu::orderBy('nama_menu')->get(),
+            'pengaturan' => Setting::first(),
+        ]);
     }
 
     public function update(UpdatePemasukanRequest $request, $id)

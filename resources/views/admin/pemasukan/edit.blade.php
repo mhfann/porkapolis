@@ -1,46 +1,25 @@
-<!-- Modal Edit Pemasukan -->
-<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
+@extends('layouts.master')
 
-            <form action="" method="POST" id="editForm">
-                @csrf
-                @method('PUT')
+@section('title', $pengaturan->nama_aplikasi . ' | Ubah Pemasukan')
+@section('content')
+<div class="container-fluid">
 
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editModalLabel">Edit Data</h5>
-                    <button class="close" type="button" data-bs-dismiss="modal"><span aria-hidden="true">×</span></button>
-                </div>
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('admin.pemasukan.index') }}">Pemasukan</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Ubah</li>
+        </ol>
+    </nav>
 
-                <div class="modal-body">
+    <h1 class="h3 mb-4 text-gray-800">Ubah Pemasukan</h1>
 
-                    <div class="form-group mb-3">
-                        <label for="edit_tanggal">Tanggal</label>
-                        <input type="date" name="tanggal" id="edit_tanggal" class="form-control" required>
-                    </div>
+    <form action="{{ route('admin.pemasukan.update', $pemasukan->id) }}" method="POST">
+        @csrf
+        @method('PUT')
+        @include('admin.pemasukan._form')
+    </form>
 
-                    <label>Daftar Menu</label>
-                    <div id="editItemsWrapper">
-                        {{-- baris di-generate lewat JS saat modal dibuka --}}
-                    </div>
-
-                    <button type="button" id="editAddRow" class="btn btn-outline-primary btn-sm mt-2">+ Tambah Menu</button>
-
-                    <hr>
-                    <div class="text-end fw-bold">
-                        Total: Rp<span id="editGrandTotal">0</span>
-                    </div>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                </div>
-
-            </form>
-
-        </div>
-    </div>
 </div>
-<!-- End Modal Edit Pemasukan -->
+@endsection

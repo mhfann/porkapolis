@@ -8,29 +8,60 @@
 
                 <div class="modal-header">
                     <h5 class="modal-title" id="createModalLabel">Tambah Data Pengeluaran</h5>
-                    <button class="close" type="button" data-bs-dismiss="modal"><span aria-hidden="true">×</span></button>
+                    <button class="close" type="button" data-bs-dismiss="modal" aria-label="Tutup"><span aria-hidden="true">×</span></button>
                 </div>
 
                 <div class="modal-body">
 
                     <div class="form-group mb-3">
-                        <label for="tanggal">Tanggal</label>
-                        <input type="date" name="tanggal" class="form-control" required>
+                        <label for="createTanggal">Tanggal</label>
+                        <input type="date" name="tanggal" id="createTanggal" class="form-control"
+                            value="{{ old('tanggal', date('Y-m-d')) }}" required>
+                        @error('tanggal')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="jumlah">Jumlah</label>
-                        <input type="text" inputmode="numeric" name="jumlah" class="form-control" placeholder="Masukkan jumlah" required oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                        <label for="createJumlah">Jumlah</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">Rp</span>
+                            </div>
+                            <input type="text" inputmode="numeric" name="jumlah" id="createJumlah" class="form-control"
+                                value="{{ old('jumlah') }}" placeholder="Masukkan jumlah" required
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                        </div>
+                        @error('jumlah')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="keterangan">Keterangan</label>
-                        <textarea name="keterangan" class="form-control" rows="3" placeholder="Masukkan keterangan..." required></textarea>
+                        <label for="createKeterangan">Keterangan</label>
+                        <textarea name="keterangan" id="createKeterangan" class="form-control" rows="3"
+                            placeholder="Masukkan keterangan..." required>{{ old('keterangan') }}</textarea>
+                        @error('keterangan')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                        @enderror
                     </div>
 
-                    <div class="form-group mb-3">
+                    <div class="form-group mb-0">
                         <label for="bukti">Bukti <small class="text-muted">(wajib, JPG/PNG/PDF, maks 2 MB)</small></label>
-                        <input type="file" name="bukti" id="bukti" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="buktiAddon">Upload</span>
+                            </div>
+                            <div class="custom-file">
+                                <input type="file" name="bukti" id="bukti" class="custom-file-input"
+                                    accept=".jpg,.jpeg,.png,.pdf" aria-describedby="buktiAddon" required>
+                                <label class="custom-file-label text-truncate" for="bukti" data-browse="Pilih">Pilih file</label>
+                            </div>
+                        </div>
+                        <small id="buktiError" class="text-danger"></small>
+                        @error('bukti')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                        @enderror
                     </div>
 
                 </div>
@@ -45,4 +76,29 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.getElementById('bukti').addEventListener('change', function() {
+        var file = this.files[0];
+        var label = this.nextElementSibling;
+        var error = document.getElementById('buktiError');
+
+        error.textContent = '';
+
+        if (file && file.size > 2 * 1024 * 1024) {
+            error.textContent = 'Ukuran file melebihi 2 MB. Pilih file yang lebih kecil.';
+            this.value = '';
+            file = null;
+        }
+
+        label.textContent = file ? file.name : 'Pilih file';
+    });
+
+    @if($errors->any())
+    // Buka kembali modal jika validasi gagal
+    window.addEventListener('load', function() {
+        new bootstrap.Modal(document.getElementById('createModal')).show();
+    });
+    @endif
+</script>
 <!-- End Modal Create Pengeluaran -->

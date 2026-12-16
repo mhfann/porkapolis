@@ -46,7 +46,9 @@ Route::middleware(['auth'])->name('admin.')->group(function () {
 
     // PEMASUKAN
     Route::get('/pemasukan', [PemasukanController::class, 'index'])->name('pemasukan.index')->middleware('permission:pemasukan.view');
+    Route::get('pemasukan/create', [PemasukanController::class, 'create'])->name('pemasukan.create')->middleware('can:pemasukan.create');
     Route::post('/pemasukan', [PemasukanController::class, 'store'])->name('pemasukan.store')->middleware('permission:pemasukan.create');
+    Route::get('pemasukan/{id}/edit', [PemasukanController::class, 'edit'])->name('pemasukan.edit')->middleware('can:pemasukan.update');
     Route::put('/pemasukan/{id}', [PemasukanController::class, 'update'])->name('pemasukan.update')->middleware('permission:pemasukan.update');
     Route::delete('/pemasukan/{id}', [PemasukanController::class, 'destroy'])->name('pemasukan.destroy')->middleware('permission:pemasukan.delete');
     Route::post('/pemasukan/export-pdf', [PemasukanController::class, 'exportPdf'])->name('pemasukan.exportPdf')->middleware('permission:pemasukan.export');
