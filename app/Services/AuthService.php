@@ -24,8 +24,6 @@ class AuthService
      */
     public function attempt(array $credentials, Request $request): User
     {
-        // Rate limit per kombinasi username + IP, supaya brute-force ke 1 akun
-        // dari banyak IP maupun banyak akun dari 1 IP tetap terblokir.
         $throttleKey = strtolower($credentials['username']) . '|' . $request->ip();
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
@@ -43,8 +41,6 @@ class AuthService
 
         $user = $this->users->findByUsername($credentials['username']);
 
-        // Pesan error disamakan (tidak membedakan "username tidak ada" vs "password salah")
-        // supaya penyerang tidak bisa menebak username mana yang valid.
         if (!$user || !Hash::check($credentials['password'], $user->password)) {
             RateLimiter::hit($throttleKey, 60);
 
@@ -58,7 +54,6 @@ class AuthService
             ]);
         }
 
-        // Cek role valid SEBELUM login benar-benar dijalankan
         if (!in_array($user->role_id, [1, 2, 3])) {
             Log::warning('Login ditolak: role tidak dikenali', [
                 'username' => $user->username,

@@ -46,7 +46,6 @@ class PengeluaranService
 
         $pengeluaran = $this->pengeluaran->update($id, $data);
 
-        // Hapus file lama hanya kalau ada file baru yang menggantikan
         if (isset($data['bukti']) && $buktiLama) {
             Storage::disk('public')->delete($buktiLama);
         }
@@ -59,7 +58,7 @@ class PengeluaranService
         if (($data['bukti'] ?? null) instanceof UploadedFile) {
             $data['bukti'] = $data['bukti']->store('bukti-pengeluaran', 'public');
         } else {
-            unset($data['bukti']); // tidak upload = bukti lama tetap dipakai
+            unset($data['bukti']);
         }
 
         return $data;

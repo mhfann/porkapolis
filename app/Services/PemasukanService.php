@@ -107,7 +107,6 @@ class PemasukanService
     {
         $pemasukan = $this->pemasukan->find($id);
 
-        // Kembalikan stok menu; detail tetap disimpan supaya bisa dipulihkan
         foreach ($pemasukan->details as $detail) {
             $this->menus->incrementStok($detail->menu_id, $detail->qty);
         }

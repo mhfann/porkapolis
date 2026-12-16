@@ -83,10 +83,6 @@ class DashboardService
         );
     }
 
-    /**
-     * Normalisasi input bulan "YYYY-MM" menjadi Carbon awal bulan.
-     * Fallback ke bulan berjalan kalau tidak valid.
-     */
     private function normalizeBulan(?string $bulan): Carbon
     {
         if ($bulan && preg_match('/^\d{4}-\d{2}$/', $bulan)) {

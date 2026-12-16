@@ -20,7 +20,6 @@ class LoginController extends Controller
 
         Auth::login($user);
 
-        // Cegah session fixation: regenerasi session ID setelah login berhasil
         $request->session()->regenerate();
 
         session(['id_users' => $user->id_users]);
