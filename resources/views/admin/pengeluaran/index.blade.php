@@ -231,7 +231,7 @@
                 <p class="text-center text-muted mb-0">Tidak ada data terhapus.</p>
                 @else
                 <div class="table-responsive">
-                    <table class="table table-bordered text-center" width="100%">
+                    <table class="table table-bordered text-center" id="dataTable" width="100%">
                         <thead>
                             <tr>
                                 <th>Tanggal</th>

@@ -120,7 +120,7 @@
                 @csrf
             </form>
             <div class="table-responsive pt-2">
-                <table class="table table-bordered text-center table-hover" width="100%" cellspacing="0">
+                <table class="table table-bordered text-center table-hover" width="100%" id="dataTable" cellspacing="0">
                     <thead>
                         <tr>
                             @can('pemasukan.export')
@@ -249,7 +249,7 @@
                 <p class="text-center text-muted mb-0">Tidak ada data terhapus.</p>
                 @else
                 <div class="table-responsive">
-                    <table class="table table-bordered text-center" width="100%">
+                    <table class="table table-bordered text-center" id="dataTable"  width="100%">
                         <thead>
                             <tr>
                                 <th>Tanggal</th>

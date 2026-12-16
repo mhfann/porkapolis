@@ -24,11 +24,20 @@
     <!-- Custom styles for this template-->
     <link href="{{ asset('assets/css/sb-admin-2.min.css') }}" rel="stylesheet">
 
-     <!-- Custom styles for this page -->
+    <link href="{{ asset('assets/vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
+
+    <style>
+        .dataTables_wrapper {
+            padding: 0 .25rem !important;
+        }
+    </style>
+
+    <!-- Custom styles for this page -->
 </head>
 @php
-    $isMobile = preg_match('/(android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini)/i', request()->header('User-Agent'));
+$isMobile = preg_match('/(android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini)/i', request()->header('User-Agent'));
 @endphp
+
 <body id="page-top" class="{{ $isMobile ? 'sidebar-toggled' : '' }} preloader-active">
     <!-- Preloader -->
     <div class="preloader">
@@ -37,10 +46,10 @@
     </div>
     <!-- Page Wrapper -->
     <div id="wrapper">
-    @include('components.sidebar')
+        @include('components.sidebar')
         <div id="content-wrapper" class="d-flex flex-column">
             <div id="content">
-            @include('components.topbar')
+                @include('components.topbar')
                 @yield('content')
             </div>
             @include('components.footer')
@@ -52,7 +61,7 @@
     <a class="scroll-to-top rounded" href="#page-top">
         <i class="fas fa-angle-up"></i>
     </a>
-    
+
     <!-- Modal Ganti Password -->
     <div class="modal fade" id="changePasswordModal" tabindex="-1" role="dialog" aria-labelledby="changePasswordLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -79,7 +88,7 @@
                                     </div>
                                 </div>
                                 @error('password_lama')
-                                    <small class="text-danger">{{ $message }}</small>
+                                <small class="text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
                         </div>
@@ -95,7 +104,7 @@
                                     </div>
                                 </div>
                                 @error('password_baru')
-                                    <small class="text-danger">{{ $message }}</small>
+                                <small class="text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
                         </div>
@@ -158,7 +167,9 @@
         // Shim: sb-admin-2.js memanggil $('.sidebar .collapse').collapse('hide').
         // Sidebar ini tidak punya submenu collapse, cukup no-op (Bootstrap 4 bundle sudah dibuang).
         if (window.jQuery && !jQuery.fn.collapse) {
-            jQuery.fn.collapse = function () { return this; };
+            jQuery.fn.collapse = function() {
+                return this;
+            };
         }
     </script>
 
@@ -177,11 +188,17 @@
     <!-- Bootstrap 5 bundle (untuk atribut data-bs-*: dropdown & modal halaman) -->
     <script src="{{ asset('assets/vendor/npm/bootstrap.bundle.min.js') }}"></script>
 
+    <script src="{{ asset('assets/vendor/datatables/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
+
+    <!-- Page level custom scripts -->
+    <script src="{{ asset('assets/js/demo/datatables-demo.js') }}"></script>
+
     <script src="{{ asset('assets/main/script.js') }}"></script>
 
     <script>
         document.querySelectorAll('.toggle-password').forEach(button => {
-            button.addEventListener('click', function () {
+            button.addEventListener('click', function() {
                 const target = document.querySelector(this.getAttribute('data-target'));
                 const icon = this.querySelector('i');
 
@@ -199,7 +216,7 @@
 
         // Cegah peringatan aksesibilitas "Blocked aria-hidden ...": lepas fokus
         // dari dalam modal sebelum Bootstrap menandainya aria-hidden saat menutup.
-        document.addEventListener('hide.bs.modal', function () {
+        document.addEventListener('hide.bs.modal', function() {
             if (document.activeElement && typeof document.activeElement.blur === 'function') {
                 document.activeElement.blur();
             }
@@ -207,9 +224,9 @@
     </script>
 
     @yield('scripts')
-    
+
     @stack('scripts')
 
-    </body>
+</body>
 
-    </html>
+</html>

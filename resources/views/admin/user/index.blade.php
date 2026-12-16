@@ -116,7 +116,7 @@
                 @csrf
             </form>
             <div class="table-responsive pt-2">
-                <table class="table table-bordered text-center" width="100%" cellspacing="0">
+                <table class="table table-bordered text-center" id="dataTable" width="100%" cellspacing="0">
                     <thead>
                         <tr>
                             @can('user.export')
